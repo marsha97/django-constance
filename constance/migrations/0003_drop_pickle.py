@@ -53,7 +53,7 @@ def migrate_pickled_data(apps, schema_editor) -> None:  # pragma: no cover
             else:
                 _rd = redis.Redis(**settings.REDIS_CONNECTION)
         redis_migrated_data = {}
-
+        print(_rd.delete("constance:WEB_ORDER_OPERATIONAL_TIME"))
         for key in settings.CONFIG:
             prefixed_key = f"{_prefix}{key}"
             value = _rd.get(prefixed_key)
@@ -61,6 +61,7 @@ def migrate_pickled_data(apps, schema_editor) -> None:  # pragma: no cover
             if value is not None and not is_already_migrated(value):
                 redis_migrated_data[prefixed_key] = dumps(pickle.loads(value))  # noqa: S301
         for prefixed_key, value in redis_migrated_data.items():
+            print(prefixed_key, value)
             _rd.set(prefixed_key, value)
 
 
