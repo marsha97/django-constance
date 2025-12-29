@@ -53,7 +53,7 @@ def migrate_pickled_data(apps, schema_editor) -> None:  # pragma: no cover
             else:
                 _rd = redis.Redis(**settings.REDIS_CONNECTION)
         redis_migrated_data = {}
-        print(_rd.keys("constance:*"))
+        print(_rd.delete("constance:WEB_ORDER_OPERATIONAL_TIME"))
         for key in settings.CONFIG:
             prefixed_key = f"{_prefix}{key}"
             value = _rd.get(prefixed_key)
