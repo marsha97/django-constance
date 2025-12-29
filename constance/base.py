@@ -23,6 +23,7 @@ class Config:
         return result
 
     def __setattr__(self, key, value):
+        print(key, value, "setattr")
         if key not in settings.CONFIG:
             raise AttributeError(key)
         self._backend.set(key, value)
