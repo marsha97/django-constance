@@ -31,6 +31,7 @@ def migrate_pickled_data(apps, schema_editor) -> None:  # pragma: no cover
     Constance = apps.get_model("constance", "Constance")
 
     for constance in Constance.objects.exclude(value=None):
+        print(constance.__dict__, "from db")
         if not is_already_migrated(constance.value):
             constance.value = dumps(pickle.loads(b64decode(constance.value.encode())))  # noqa: S301
             constance.save(update_fields=["value"])
@@ -54,6 +55,7 @@ def migrate_pickled_data(apps, schema_editor) -> None:  # pragma: no cover
         for key in settings.CONFIG:
             prefixed_key = f"{_prefix}{key}"
             value = _rd.get(prefixed_key)
+            print(key, value, "from redis")
             if value is not None and not is_already_migrated(value):
                 redis_migrated_data[prefixed_key] = dumps(pickle.loads(value))  # noqa: S301
         for prefixed_key, value in redis_migrated_data.items():
