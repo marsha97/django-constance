@@ -30,6 +30,7 @@ def import_module_attr(path):
 def migrate_pickled_data(apps, schema_editor) -> None:  # pragma: no cover
     Constance = apps.get_model("constance", "Constance")
 
+    print("run constance migration")
     for constance in Constance.objects.exclude(value=None):
         print(constance.__dict__, "from db")
         if not is_already_migrated(constance.value):
