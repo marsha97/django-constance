@@ -11,6 +11,8 @@ from constance.backends import Backend
 from constance.codecs import dumps
 from constance.codecs import loads
 
+import pickle
+
 
 class RedisBackend(Backend):
     def __init__(self):
@@ -48,6 +50,7 @@ class RedisBackend(Backend):
 
     def set(self, key, value):
         old_value = self.get(key)
+        print(key, pickle.loads(value))
         self._rd.set(self.add_prefix(key), dumps(value))
         signals.config_updated.send(sender=config, key=key, old_value=old_value, new_value=value)
 
